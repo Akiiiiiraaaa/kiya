@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>module1</title>
+<style>
+  html, body {height:100%; margin:0; display:flex; justify-content:center; align-items:center; background:#2b0d2e; font-family:Georgia, serif;}
+  #heart {font-size:100px; color:#7b2cbf; cursor:pointer; user-select:none; transition: transform 0.2s; text-shadow:0 0 20px #a050ff;}
+  #heart:hover {transform:scale(1.2);}
+  #content {display:none; color:#ffeef8; max-width:800px; margin:20px; text-align:left;}
+  #clock-box {margin-top:20px;}
+  .typewriter {border-right:2px solid rgba(255,255,255,0.14); padding-right:6px;}
+</style>
+</head>
+<body>
+<div id="heart" title="touch the purple heart to open">❤</div>
+<div id="content">
+  <div id="message" class="typewriter"></div>
+  <div id="clock-box">
+    <div id="clock-label">it’s been</div>
+    <div id="clock"></div>
+  </div>
+</div>
+<audio id="bg-audio" loop>
+  <source src="love-by-wave-to-earth.mp3" type="audio/mpeg">
+</audio>
+<script>
+const heart = document.getElementById('heart');
+const content = document.getElementById('content');
+const messageEl = document.getElementById('message');
+const audio = document.getElementById('bg-audio');
+
+const fullText = `i don’t even know how to begin this without sounding utterly vulnerable, but i suppose that’s the essence of honesty — the surrender of composure. i’ve been carrying these sentiments for quite some time now, trying to compress them into silence, convincing myself that indifference would shield me. yet, the truth has a way of unraveling through the smallest cracks, and here i am, baring what i’ve so carefully concealed.
+
+the truth is, i’ve grown to care for you in ways that feel almost ungovernable — the kind of affection that defies reason, that sneaks its way into every quiet thought, that lingers in the pauses between words. i find myself memorizing the cadence of your laughter, the subtleties in your tone, the way your presence alters the texture of an ordinary day. it’s absurd, perhaps, how someone’s existence could infiltrate one’s mind with such persistence — and yet, it’s you. always you.
+
+there’s a strange kind of ache that comes with loving silently. it’s not dramatic, not cinematic — it’s quiet, patient, and frighteningly deep. it’s the kind of feeling that sits in the chest, expanding slowly, making everything heavier yet somehow more meaningful. i’ve tried to deny it, to rationalize it away as fleeting admiration, but every attempt collapses under the weight of sincerity.
+
+so here it is — unembellished, unmasked: i like you. not in the shallow, temporary sense, but in the way that makes me want to understand your silences, to stay even when words falter, to witness your highs and lows without the need for perfection. you’ve unknowingly become my quiet constant, my favorite distraction, my soft place to land in a world that never stops spinning.
+
+and if this confession changes nothing, so be it. i didn’t write this to demand reciprocation. i wrote it because truth deserves to be spoken, even if it trembles. i wrote it because i’d rather be honest and terrified than silent and haunted.`;
+
+heart.addEventListener('click',()=>{
+  heart.style.display='none';
+  content.style.display='block';
+  audio.play().catch(()=>{});
+  typeWriter();
+  startClock();
+});
+
+function typeWriter(){
+  let i=0;
+  function step(){
+    if(i<fullText.length){
+      messageEl.textContent += fullText.charAt(i);
+      i++;
+      let delay=18;
+      if(".—!?".includes(fullText.charAt(i))) delay+=120;
+      if(",;".includes(fullText.charAt(i))) delay+=40;
+      setTimeout(step,delay);
+    }
+  }
+  step();
+}
+
+function startClock(){
+  const start = new Date(2025,10,9,0,0,0,0); // nov 9, 2025
+  const clock = document.getElementById('clock');
+  function update(){
+    let diff = Math.max(0,new Date()-start);
+    let s = Math.floor(diff/1000);
+    let days=Math.floor(s/86400); s%=86400;
+    let hrs=Math.floor(s/3600); s%=3600;
+    let mins=Math.floor(s/60); let secs=s%60;
+    clock.textContent = days + " days, " + hrs + " hrs, " + mins + " mins, " + secs + " secs";
+  }
+  update();
+  setInterval(update,1000);
+}
+</script>
+</body>
+</html>
